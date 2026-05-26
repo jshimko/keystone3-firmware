@@ -1,0 +1,27 @@
+[package]
+name = "monero-key-recovery"
+version = "0.1.0"
+edition = "2021"
+description = "Offline reconstruction of Keystone3 Monero keys from the BIP39 recovery phrase, for proof-of-payment recovery."
+publish = false
+
+[dependencies]
+# mnemonic (+ optional passphrase) -> 64-byte BIP39 seed
+bip39 = "2"
+# BIP32 secp256k1 derivation — SAME crate the firmware uses
+# (keystore::algorithms::secp256k1 uses bitcoin::bip32::Xpriv)
+bitcoin = "0.32"
+# Ed25519 scalar/point math — SAME crate + version the firmware uses
+curve25519-dalek = "4.1.3"
+# Legacy Keccak-256 (Monero's hash). NOTE: Keccak256, *not* Sha3_256.
+sha3 = "0.10"
+# Monero Base58 (block-encoded w/ Keccak checksum) — SAME crate the firmware uses
+base58-monero = "2"
+hex = "0.4"
+zeroize = "1"
+
+# Stand-alone crate: do NOT get absorbed into the firmware's rust/ workspace.
+[workspace]
+
+[profile.release]
+opt-level = 2
